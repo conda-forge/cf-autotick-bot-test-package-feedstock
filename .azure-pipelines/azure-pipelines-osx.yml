@@ -5,24 +5,24 @@
 jobs:
 - job: osx
   pool:
-    vmImage: $(vm_image)
+    vmImage: $(VMIMAGE)
   strategy:
     matrix:
       osx_arm64_python3.13.____cp313:
         CONFIG: osx_arm64_python3.13.____cp313
         UPLOAD_PACKAGES: 'True'
+        VMIMAGE: macOS-15-arm64
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: false
         tools_install_dir: ~/miniforge3
-        vm_image: macOS-15-arm64
   timeoutInMinutes: 360
-  variables:
-  - group: anaconda-org
+  variables: {}
 
   steps:
+  # TODO: Fast finish on azure pipelines?
   - script: |
       export CI=azure
       export CONDA_BLD_PATH=$(build_workspace_dir)
