@@ -1,4 +1,0 @@
-[submodule "ngmix"]
-	url = https://github.com/conda-forge/ngmix-feedstock.git
-	path = feedstocks/ngmix
-	branch = refs/heads/main
