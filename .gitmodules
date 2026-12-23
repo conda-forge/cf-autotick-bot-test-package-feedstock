@@ -1,3 +1,0 @@
-[submodule "feedstocks/ngmix"]
-	path = feedstocks/ngmix
-	url = https://github.com/conda-forge/ngmix-feedstock
